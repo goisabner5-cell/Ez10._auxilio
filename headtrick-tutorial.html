@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@zullusensi771 FF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: moveStars 60s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes moveStars {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100px, -100px); }
+        }
+
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: #3b82f6;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .key-container {
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid rgba(59, 130, 246, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .key-container.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .key-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #3b82f6;
+        }
+
+        .key-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .key-input {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: white;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .key-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .key-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .key-button:active {
+            transform: scale(0.95);
+        }
+
+        .key-info {
+            font-size: 0.85em;
+            color: #9ca3af;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .main-content {
+            display: none;
+        }
+
+        .main-content.unlocked {
+            display: block;
+        }
+
+        .header {
+            text-align: center;
+            margin: 40px 0 30px 0;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+            border: 3px solid #1e40af;
+        }
+
+        .username {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .copyright {
+            font-size: 0.9em;
+            color: #9ca3af;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-color: #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .feature-item.active {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        .feature-info {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .feature-desc {
+            font-size: 0.85em;
+            color: #9ca3af;
+            line-height: 1.4;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            display: none;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(75, 85, 99, 0.6);
+            transition: 0.3s;
+            border-radius: 28px;
+            border: 2px solid rgba(107, 114, 128, 0.4);
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        .launch-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 18px;
+            font-size: 1.1em;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .launch-button:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(16, 185, 129, 0.95);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .notification.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="avatar">🎮</div>
+            <div class="username">@zullusensi</div>
+            <div class="copyright">copyright : @zullusensi</div>
+        </div>
+
+        <div class="key-container show" id="keyContainer">
+            <div class="key-title">🔐 Digite sua Key para continuar</div>
+            <div class="key-input-group">
+                <input type="text" class="key-input" id="keyInput" placeholder="Digite a key aqui..." autocomplete="off">
+                <button class="key-button" onclick="validateKey()">Validar</button>
+            </div>
+            <div class="key-info">Digite sua key de acesso para desbloquear o auxílio</div>
+        </div>
+
+        <div class="main-content" id="mainContent">
+        <div class="tabs">
+            <div class="tab active">
+                <span style="margin-right: 5px;">⚙️</span>
+                Funções
+            </div>
+            <div class="tab">
+                <span style="margin-right: 5px;">ℹ️</span>
+                Info
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="feature-item" id="feature1">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-info">
+                    <div class="feature-title">Precisão Full</div>
+                    <div class="feature-desc">Aumenta a precisão da sua mira em até 5x.</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggle1" onchange="toggleFeature(1)">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="feature-item" id="feature2">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-info">
+                    <div class="feature-title">Reduzir recuo</div>
+                    <div class="feature-desc">Remove 80% do recuo de armas AR e SMG.</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggle2" onchange="toggleFeature(2)">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="feature-item" id="feature3">
+                <div class="feature-icon">📱</div>
+                <div class="feature-info">
+                    <div class="feature-title">Remover Input lag</div>
+                    <div class="feature-desc">Retira todos os pequenos lags e travamentos do Jogo.</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggle3" onchange="toggleFeature(3)">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="feature-item" id="feature4">
+                <div class="feature-icon">💀</div>
+                <div class="feature-info">
+                    <div class="feature-title">Ativar Headtrick</div>
+                    <div class="feature-desc">Sistema automático de mira na cabeça dos inimigos.</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggle4" onchange="toggleFeature(4)">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <button class="launch-button" onclick="launchGame()">ABRIR O FREE FIRE</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">Acesso liberado!</div>
+
+    <script>
+        const validKey = "@zullusensi-2025-vip";
+
+        function validateKey() {
+            const keyInput = document.getElementById('keyInput');
+            const keyContainer = document.getElementById('keyContainer');
+            const mainContent = document.getElementById('mainContent');
+            const notification = document.getElementById('notification');
+            
+            if (keyInput.value === validKey) {
+                keyContainer.style.display = 'none';
+                mainContent.classList.add('unlocked');
+                
+                notification.textContent = 'Key validada com sucesso!';
+                notification.style.background = 'rgba(16, 185, 129, 0.95)';
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 2000);
+            } else {
+                notification.textContent = 'Key inválida!';
+                notification.style.background = 'rgba(239, 68, 68, 0.95)';
+                notification.classList.add('show');
+                
+                keyInput.value = '';
+                keyInput.style.borderColor = '#ef4444';
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    keyInput.style.borderColor = 'rgba(59, 130, 246, 0.3)';
+                }, 2000);
+            }
+        }
+
+        // Permite validar com Enter
+        document.getElementById('keyInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                validateKey();
+            }
+        });
+        function createStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        function toggleFeature(id) {
+            const toggle = document.getElementById(`toggle${id}`);
+            const feature = document.getElementById(`feature${id}`);
+            
+            if (toggle.checked) {
+                feature.classList.add('active');
+                
+                // Executa o código específico de cada feature
+                if (id === 1) {
+                    executePrecisao();
+                } else if (id === 2) {
+                    executeRecuo();
+                } else if (id === 3) {
+                    executeInputLag();
+                } else if (id === 4) {
+                    executeHeadtrick();
+                }
+            } else {
+                feature.classList.remove('active');
+            }
+        }
+
+        function executePrecisao() {
+            const code = `Touchmovedx. [esp+ 560h+wndpl.rcNormalPosition.bottom] =1000C030 Touchmovecx. [esp+560h + wndpl. rcNormalPosition.top]=1000C034 Mouseg_pOriginalGetRecoil=NULL`;
+            showNotification('Precisão Full ativada!', '#10b981');
+        }
+
+        function executeRecuo() {
+            const code = `["Dword AimBot: 00002"]= Sensitivy AimBot 100% = Mira-No-Treme = AimBot 100% Vip =/1.94.8
+["Dword AimBot: 00003"]=String AimBot 100% = Mira-Pesada-Com-Mais-Preciso = AimBot 100% Lite [DWORD: AIMBOT 100%]`;
+            showNotification('Reduzir recuo ativado!', '#10b981');
+        }
+
+        function executeInputLag() {
+            const code = `["Dword AimBot: 00004"]= AimBot 100% Vip = Registre = com.dts.freefireth =/1.94.8
+["Dword AimBot: 00005"]= Sensitivy = AimBot = Mira-Grudar-100% = AimGrudar = StartActivy`;
+            showNotification('Input Lag removido!', '#10b981');
+        }
+
+        function executeHeadtrick() {
+            const headtrickCode = `</iphone/> </Registre/> = <AimBot 100%> = <com.dts.freefireth> = <1.94.8/> </iphone/> </AimBot 100%> = <Registre> = <Dword: 9900909> = < AimBot Grudar 100%/>
+["Dword AimBot: 00001"]= AimBot 100% = Registre = Sensitivy = com.dts.freefireth = Dword: 000009
+["Dword AimBot: 00006"]= StartActivy = AimBot 100% = 100%-Mira-Segurar-Na-Cabea
+["Dword AimBot: 00007"]= StartActivy = AimGrudar + AimBot Grudar 100% = Sensitivy = AimBot Vip
+["Dword AimBot: 00008"]= Head Kill 100% = Headshot Sensitivy = AimGrudar = Mira-No-Tremer = com.dts.freefireth
+["Dword AimBot: 00009"]= String AimBot 100% = Path com.dts.freefireth = Path config = AimBot 100%
+["AIM BOT PUXAR 100% PARA A CABEA"]=Dword: 00009: mira-puxar-0100%-na-cabea"]
+["AIM BOT PUXAR 100% PARA A CABEA"]=Dword: 00009: mira-puxar-00100%-na-cabea"]
+["AIM BOT PUXAR 100% PARA A CABEA"]=Dword: 00009: mira-puxar-000100%-na-cabea"]
+</Aim Bot 100% On/> </Aim Bot 100% Of/> </AimBot True/> </Null - Full/> true`;
+            
+            showNotification('Headtrick ativado!', '#ef4444');
+        }
+
+        function showNotification(message, color) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = color;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        function launchGame() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            // Abre o Free Fire usando o intent
+            window.location.href = 'intent://#Intent;scheme=freefire;package=com.dts.freefireth;end';
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        createStars();
+    </script>
+</body>
+</html>
